@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台群營造有限公司 | 專業營造工程</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:    #0c0f14;
+      --ink2:   #161b24;
+      --gold:   #b8943f;
+      --gold2:  #d4af60;
+      --goldlt: #e8d08a;
+      --white:  #ffffff;
+      --off:    #f7f5f0;
+      --gray:   #7a8394;
+      --border: rgba(255,255,255,0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════════════
+       NAV
+    ═══════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: 0 6%;
+      height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.solid {
+      background: rgba(12,15,20,0.96);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(184,148,63,0.2);
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 900;
+      color: var(--gold);
+      letter-spacing: -1px;
+    }
+    .logo-name {
+      color: var(--white);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      line-height: 1.2;
+    }
+    .logo-name small {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-top: 1px;
+    }
+    .nav-menu {
+      display: flex; gap: 36px; list-style: none;
+    }
+    .nav-menu a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-menu a:hover { color: var(--gold); }
+    .nav-contact {
+      border: 1px solid rgba(184,148,63,0.5);
+      color: var(--gold) !important;
+      padding: 8px 20px;
+      transition: background 0.2s !important;
+    }
+    .nav-contact:hover { background: rgba(184,148,63,0.1) !important; }
+
+    /* ═══════════════════════════════════
+       HERO
+    ═══════════════════════════════════ */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      background: var(--ink);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    /* architectural grid */
+    .hero-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(184,148,63,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184,148,63,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    /* large decorative number */
+    .hero-yr {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(160px, 22vw, 320px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+    /* diagonal accent */
+    .hero-accent {
+      position: absolute;
+      top: 0; right: 30%;
+      width: 1px; height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(184,148,63,0.3) 50%, transparent);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 6% 10vh;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow span {
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--gold);
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.08;
+      letter-spacing: -1px;
+      margin-bottom: 28px;
+    }
+    .hero h1 .accent { color: var(--gold); }
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.85;
+      max-width: 460px;
+      margin-bottom: 44px;
+      font-weight: 300;
+    }
+    .hero-actions { display: flex; gap: 16px; align-items: center; }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 14px 36px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-gold:hover { background: var(--gold2); transform: translateY(-2px); }
+    .btn-ghost {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.82rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+      transition: color 0.2s;
+    }
+    .btn-ghost::after { content: '→'; transition: transform 0.2s; }
+    .btn-ghost:hover { color: var(--white); }
+    .btn-ghost:hover::after { transform: translateX(4px); }
+    /* stats bar */
+    .hero-bar {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .hero-stat {
+      padding: 24px 6%;
+      border-right: 1px solid var(--border);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat .n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat .l {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* ═══════════════════════════════════
+       SECTION BASE
+    ═══════════════════════════════════ */
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+    h2.section-h {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+    }
+    h2.section-h.w { color: var(--white); }
+    .section-body {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--gray);
+      max-width: 500px;
+    }
+    .section-body.w { color: rgba(255,255,255,0.5); }
+
+    /* ═══════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════ */
+    #about {
+      background: var(--off);
+      padding: 120px 6%;
+    }
+    .about-wrap {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 100px; align-items: center;
+    }
+    .about-left {}
+    .about-right { display: flex; flex-direction: column; gap: 32px; }
+    /* visual */
+    .about-vis { position: relative; }
+    .about-main {
+      aspect-ratio: 5/4;
+      background: var(--ink2);
+      overflow: hidden;
+      position: relative;
+    }
+    .about-main svg { width: 100%; height: 100%; }
+    .about-tag {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      background: var(--gold);
+      padding: 22px 28px;
+      text-align: center;
+    }
+    .about-tag .big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .about-tag .sm {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .about-strip {
+      position: absolute;
+      left: -20px; top: 20px;
+      width: 4px; height: 60%;
+      background: var(--gold);
+    }
+    /* pillars */
+    .about-pillars {
+      display: flex; flex-direction: column; gap: 24px;
+      margin-top: 12px;
+    }
+    .pillar {
+      display: flex; gap: 20px; align-items: flex-start;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .pillar:last-child { border-bottom: none; padding-bottom: 0; }
+    .pillar-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 36px;
+    }
+    .pillar h4 { font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .pillar p { font-size: 0.85rem; color: var(--gray); line-height: 1.7; }
+
+    /* ═══════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════ */
+    #services {
+      background: var(--ink);
+      padding: 120px 6%;
+    }
+    .svc-wrap { max-width: 1280px; margin: 0 auto; }
+    .svc-header {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: end;
+      margin-bottom: 72px;
+    }
+    .svc-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+    .svc-item {
+      padding: 44px 36px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .svc-item:hover { background: rgba(184,148,63,0.05); }
+    .svc-icon {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .svc-item h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+    .svc-item p {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.75;
+    }
+    .svc-arrow {
+      display: block;
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin-top: 24px;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .svc-item:hover .svc-arrow { opacity: 1; transform: translateX(0); }
+
+    /* ═══════════════════════════════════
+       PROJECTS
+    ═══════════════════════════════════ */
+    #projects {
+      background: var(--white);
+      padding: 120px 6%;
+    }
+    .proj-wrap { max-width: 1280px; margin: 0 auto; }
+    .proj-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 64px;
+    }
+    .proj-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      background: #eee;
+    }
+    .proj-card {
+      background: var(--white);
+      padding: 44px;
+      transition: background 0.3s;
+    }
+    .proj-card:hover { background: var(--off); }
+    .proj-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .proj-tag {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      border: 1px solid rgba(184,148,63,0.3);
+      padding: 4px 10px;
+    }
+    .proj-year {
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+    .proj-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .proj-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+    .proj-client { font-size: 0.78rem; color: var(--gray); }
+    .proj-amt {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .proj-amt span { font-size: 0.75rem; color: var(--gray); font-family: 'Noto Sans TC', sans-serif; font-weight: 400; margin-left: 4px; }
+
+    /* ═══════════════════════════════════
+       CERTS BAND
+    ═══════════════════════════════════ */
+    .cert-band {
+      background: var(--ink2);
+      padding: 72px 6%;
+      border-top: 1px solid rgba(184,148,63,0.15);
+      border-bottom: 1px solid rgba(184,148,63,0.15);
+    }
+    .cert-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; gap: 80px; align-items: center;
+    }
+    .cert-text { flex: 1; }
+    .cert-items {
+      flex: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .cert-pill {
+      border: 1px solid rgba(184,148,63,0.25);
+      padding: 18px 20px;
+      display: flex; align-items: center; gap: 12px;
+      transition: border-color 0.2s;
+    }
+    .cert-pill:hover { border-color: var(--gold); }
+    .cert-pill .icon { font-size: 1.2rem; }
+    .cert-pill .name { font-size: 0.83rem; color: rgba(255,255,255,0.75); font-weight: 500; line-height: 1.4; }
+
+    /* ═══════════════════════════════════
+       WHY
+    ═══════════════════════════════════ */
+    #why {
+      background: var(--off);
+      padding: 120px 6%;
+    }
+    .why-wrap { max-width: 1280px; margin: 0 auto; }
+    .why-header { margin-bottom: 72px; }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid #ddd;
+    }
+    .why-item {
+      padding: 44px 36px;
+      border-right: 1px solid #ddd;
+      transition: background 0.3s;
+    }
+    .why-item:last-child { border-right: none; }
+    .why-item:hover { background: var(--white); }
+    .why-ico {
+      width: 52px; height: 52px;
+      border: 1px solid rgba(184,148,63,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 24px;
+    }
+    .why-item h3 { font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+    .why-item p { font-size: 0.83rem; color: var(--gray); line-height: 1.75; }
+
+    /* ═══════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════ */
+    #contact {
+      background: var(--ink);
+      padding: 120px 6%;
+    }
+    .contact-wrap {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      gap: 100px;
+    }
+    .contact-info {}
+    .contact-items { margin-top: 48px; display: flex; flex-direction: column; gap: 28px; }
+    .c-item { display: flex; gap: 16px; }
+    .c-item-line {
+      width: 1px; background: rgba(184,148,63,0.3);
+      flex-shrink: 0; margin-top: 4px;
+    }
+    .c-item-body label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .c-item-body p { font-size: 0.9rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+    /* form */
+    .contact-form {
+      border: 1px solid var(--border);
+      padding: 52px;
+    }
+    .contact-form h3 {
+      font-size: 1.05rem; font-weight: 700; color: var(--white);
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .f-group { margin-bottom: 20px; }
+    .f-group label {
+      display: block; font-size: 0.72rem;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .f-group input, .f-group select, .f-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 12px 16px;
+      color: var(--white);
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .f-group input:focus, .f-group select:focus, .f-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .f-group textarea { min-height: 110px; resize: vertical; }
+    .f-group select option { background: var(--ink2); }
+    .f-submit {
+      width: 100%;
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      padding: 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .f-submit:hover { background: var(--gold2); }
+
+    /* ═══════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════ */
+    footer {
+      background: #070a0f;
+      padding: 28px 6%;
+    }
+    .footer-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-l { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .footer-l b { color: rgba(255,255,255,0.6); }
+    .footer-r { font-size: 0.72rem; color: rgba(255,255,255,0.2); letter-spacing: 1px; }
+
+    /* ═══════════════════════════════════
+       REVEAL ANIMATION
+    ═══════════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ═══════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .about-wrap { grid-template-columns: 1fr; gap: 60px; }
+      .svc-header { grid-template-columns: 1fr; }
+      .svc-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-item:nth-child(2) { border-right: none; }
+      .why-item { border-bottom: 1px solid #ddd; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 60px; }
+      .cert-inner { flex-direction: column; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .nav-menu { display: none; }
+      .hero h1 { font-size: 2.4rem; }
+      .hero-bar { display: none; }
+      .hero-content { padding-bottom: 60px; }
+      .svc-grid { grid-template-columns: 1fr; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-item { border-right: none !important; }
+      .f-row { grid-template-columns: 1fr; }
+      .contact-form { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <div class="logo-mark">台群</div>
+    <div class="logo-name">
+      台群營造
+      <small>TAIQUN CONSTRUCTION</small>
+    </div>
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#about">關於</a></li>
+    <li><a href="#services">服務</a></li>
+    <li><a href="#projects">實績</a></li>
+    <li><a href="#why">優勢</a></li>
+    <li><a href="#contact" class="nav-contact">聯絡</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-lines"></div>
+  <div class="hero-yr">2013</div>
+  <div class="hero-accent"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span>乙級綜合營造業　彰化縣伸港鄉</span>
+    </div>
+    <h1>
+      築造品質<br />
+      <span class="accent">超越標準</span>
+    </h1>
+    <p class="hero-desc">
+      深耕台灣公共工程逾十年，以嚴格的施工品質與安全管理，
+      為基礎建設注入扎實力量。
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-gold">查看工程實績</a>
+      <a href="#contact" class="btn-ghost">立即聯繫</a>
+    </div>
+  </div>
+
+  <div class="hero-bar">
+    <div class="hero-stat">
+      <div class="n">10+</div>
+      <div class="l">Years Experience</div>
+    </div>
+    <div class="hero-stat">
+      <div class="n">50+</div>
+      <div class="l">Projects Completed</div>
+    </div>
+    <div class="hero-stat">
+      <div class="n">億+</div>
+      <div class="l">Total Contract Value</div>
+    </div>
+    <div class="hero-stat">
+      <div class="n">100%</div>
+      <div class="l">On-time Delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-vis reveal">
+      <div class="about-strip"></div>
+      <div class="about-main">
+        <svg viewBox="0 0 560 448" xmlns="http://www.w3.org/2000/svg">
+          <rect width="560" height="448" fill="#161b24"/>
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a2640"/>
+              <stop offset="100%" stop-color="#0c0f14"/>
+            </linearGradient>
+            <linearGradient id="gline" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#b8943f" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#b8943f" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#b8943f" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="560" height="448" fill="url(#g1)"/>
+          <!-- Grid -->
+          <g stroke="rgba(184,148,63,0.05)" stroke-width="1">
+            <line x1="80" y1="0" x2="80" y2="448"/>
+            <line x1="160" y1="0" x2="160" y2="448"/>
+            <line x1="240" y1="0" x2="240" y2="448"/>
+            <line x1="320" y1="0" x2="320" y2="448"/>
+            <line x1="400" y1="0" x2="400" y2="448"/>
+            <line x1="480" y1="0" x2="480" y2="448"/>
+            <line x1="0" y1="80" x2="560" y2="80"/>
+            <line x1="0" y1="160" x2="560" y2="160"/>
+            <line x1="0" y1="240" x2="560" y2="240"/>
+            <line x1="0" y1="320" x2="560" y2="320"/>
+            <line x1="0" y1="400" x2="560" y2="400"/>
+          </g>
+          <!-- Ground -->
+          <rect y="330" width="560" height="118" fill="#0a0d12"/>
+          <!-- Building A tall -->
+          <rect x="60" y="90" width="100" height="240" fill="#1e2d47"/>
+          <rect x="60" y="90" width="100" height="3" fill="#b8943f" opacity="0.7"/>
+          <!-- Windows A -->
+          <g fill="#b8943f" opacity="0.25">
+            <rect x="74" y="106" width="20" height="14" rx="1"/>
+            <rect x="102" y="106" width="20" height="14" rx="1"/>
+            <rect x="130" y="106" width="16" height="14" rx="1"/>
+            <rect x="74" y="130" width="20" height="14" rx="1"/>
+            <rect x="102" y="130" width="20" height="14" rx="1"/>
+            <rect x="130" y="130" width="16" height="14" rx="1"/>
+            <rect x="74" y="154" width="20" height="14" rx="1"/>
+            <rect x="102" y="154" width="20" height="14" rx="1"/>
+            <rect x="74" y="178" width="20" height="14" rx="1"/>
+            <rect x="102" y="178" width="20" height="14" rx="1"/>
+            <rect x="130" y="178" width="16" height="14" rx="1"/>
+            <rect x="74" y="202" width="20" height="14" rx="1"/>
+            <rect x="102" y="202" width="20" height="14" rx="1"/>
+          </g>
+          <!-- Crane mast -->
+          <rect x="220" y="30" width="8" height="300" fill="#c9a84c" opacity="0.6"/>
+          <!-- Crane jib -->
+          <rect x="160" y="30" width="160" height="6" fill="#c9a84c" opacity="0.6"/>
+          <!-- Crane cable -->
+          <line x1="305" y1="36" x2="305" y2="110" stroke="#c9a84c" stroke-width="1.5" opacity="0.4"/>
+          <!-- Hook -->
+          <rect x="300" y="108" width="10" height="14" fill="#c9a84c" opacity="0.5" rx="2"/>
+          <!-- Building B mid (under construction) -->
+          <rect x="270" y="160" width="130" height="170" fill="#182234" opacity="0.9"/>
+          <rect x="270" y="160" width="130" height="3" fill="#b8943f" opacity="0.5"/>
+          <!-- Scaffolding -->
+          <g stroke="rgba(184,148,63,0.2)" stroke-width="1.5" fill="none">
+            <line x1="270" y1="185" x2="400" y2="185"/>
+            <line x1="270" y1="215" x2="400" y2="215"/>
+            <line x1="270" y1="245" x2="400" y2="245"/>
+            <line x1="270" y1="275" x2="400" y2="275"/>
+            <line x1="300" y1="160" x2="300" y2="330"/>
+            <line x1="330" y1="160" x2="330" y2="330"/>
+            <line x1="360" y1="160" x2="360" y2="330"/>
+          </g>
+          <!-- Building C small -->
+          <rect x="430" y="200" width="90" height="130" fill="#162030"/>
+          <rect x="430" y="200" width="90" height="3" fill="#b8943f" opacity="0.3"/>
+          <!-- Ground glow -->
+          <rect y="328" width="560" height="2" fill="url(#gline)"/>
+          <!-- Stars -->
+          <g fill="white" opacity="0.6">
+            <circle cx="30" cy="30" r="1.2"/>
+            <circle cx="460" cy="20" r="1.5"/>
+            <circle cx="530" cy="55" r="1"/>
+            <circle cx="400" cy="12" r="1"/>
+            <circle cx="20" cy="75" r="0.8"/>
+          </g>
+          <!-- Moon -->
+          <circle cx="490" cy="65" r="18" fill="#1e2d47"/>
+          <circle cx="498" cy="60" r="15" fill="#0a0d12"/>
+        </svg>
+      </div>
+      <div class="about-tag">
+        <div class="big">2013</div>
+        <div class="sm">Est.</div>
+      </div>
+    </div>
+
+    <div class="about-right reveal">
+      <div>
+        <div class="eyebrow">About Us</div>
+        <h2 class="section-h">深耕台灣<br />公共工程的專業夥伴</h2>
+      </div>
+      <p class="section-body">
+        台群營造有限公司自2013年成立，持有乙級綜合營造業執照，
+        以安全第一、品質至上為核心理念，長期承攬臺中市及彰化縣政府公開招標工程，
+        涵蓋道路、水利、土木等多元領域。
+      </p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <div>
+            <h4>乙級綜合營造業</h4>
+            <p>領有政府核發乙級執照，具備完整工程承攬資格與法令合規保障。</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <div>
+            <h4>安全第一・品質至上</h4>
+            <p>嚴格執行工地安全管理，每項工程均符合國家施工品質標準。</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <div>
+            <h4>豐富政府工程經驗</h4>
+            <p>長期與臺中市、彰化縣各機關合作，累積深厚的公共建設工程實力。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="svc-wrap">
+    <div class="svc-header reveal">
+      <div>
+        <div class="eyebrow">Services</div>
+        <h2 class="section-h w">專業多元<br />工程服務</h2>
+      </div>
+      <p class="section-body w">
+        從道路新闢到水利建設，我們擁有豐富的施工技術與專業團隊，
+        提供全方位的公共營造服務。
+      </p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc-item">
+        <span class="svc-icon">🛣️</span>
+        <h3>道路工程</h3>
+        <p>市區道路新闢、路面改善、人行道鋪設，確保交通基礎設施品質。</p>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc-item">
+        <span class="svc-icon">💧</span>
+        <h3>水利工程</h3>
+        <p>河川整治、排水系統建置、護岸工程，提升區域防洪排水能力。</p>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc-item">
+        <span class="svc-icon">🏛️</span>
+        <h3>土木工程</h3>
+        <p>擋土牆、橋涵、基礎結構工程，具備完整設計與施工能力。</p>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc-item">
+        <span class="svc-icon">🏙️</span>
+        <h3>都市建設</h3>
+        <p>計畫道路新闢、公共設施改善等都市更新工程，助力城市發展。</p>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc-item">
+        <span class="svc-icon">🔧</span>
+        <h3>公路維護</h3>
+        <p>快速公路、省道路面及附屬設施改善，維護行車安全與路況品質。</p>
+        <span class="svc-arrow">→</span>
+      </div>
+      <div class="svc-item">
+        <span class="svc-icon">📐</span>
+        <h3>附屬設施</h3>
+        <p>路燈、標誌、護欄、景觀綠化等附屬設施建置與維護。</p>
+        <span class="svc-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="proj-wrap">
+    <div class="proj-header reveal">
+      <div>
+        <div class="eyebrow">Projects</div>
+        <h2 class="section-h">工程實績</h2>
+      </div>
+    </div>
+    <div class="proj-grid reveal">
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-tag">道路工程</span>
+          <span class="proj-year">2025</span>
+        </div>
+        <h3>梧棲區興國路（興農路—永寧路段）<br />計畫道路新闢工程</h3>
+        <div class="proj-meta">
+          <span class="proj-client">臺中市新建工程處</span>
+          <div class="proj-amt">2,371<span>萬元</span></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-tag">公路改善</span>
+          <span class="proj-year">2025</span>
+        </div>
+        <h3>台61線快速公路彰化段<br />路面暨附屬設施改善工程 第1期</h3>
+        <div class="proj-meta">
+          <span class="proj-client">公路主管機關</span>
+          <div class="proj-amt">公路<span>維護工程</span></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-tag">土木工程</span>
+          <span class="proj-year">2025</span>
+        </div>
+        <h3>大肚區公共基礎建設<br />土木工程計畫</h3>
+        <div class="proj-meta">
+          <span class="proj-client">大肚區公所</span>
+          <div class="proj-amt">公共<span>建設工程</span></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-top">
+          <span class="proj-tag">歷年實績</span>
+          <span class="proj-year">2013–</span>
+        </div>
+        <h3>彰化縣・臺中市各機關<br />歷年公共工程建設</h3>
+        <div class="proj-meta">
+          <span class="proj-client">累計 50+ 件得標</span>
+          <div class="proj-amt">億+<span>總得標金額</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<div class="cert-band">
+  <div class="cert-inner">
+    <div class="cert-text reveal">
+      <div class="eyebrow">Certification</div>
+      <h2 class="section-h w">合法登記<br />專業認證</h2>
+    </div>
+    <div class="cert-items reveal">
+      <div class="cert-pill"><span class="icon">🏢</span><span class="name">乙級綜合<br />營造業執照</span></div>
+      <div class="cert-pill"><span class="icon">📜</span><span class="name">公司登記<br />統編 54547745</span></div>
+      <div class="cert-pill"><span class="icon">🔐</span><span class="name">政府採購<br />合格廠商</span></div>
+      <div class="cert-pill"><span class="icon">⚙️</span><span class="name">職業安全<br />衛生管理</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY -->
+<section id="why">
+  <div class="why-wrap">
+    <div class="why-header reveal">
+      <div class="eyebrow">Why Us</div>
+      <h2 class="section-h">為何選擇台群</h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-item">
+        <div class="why-ico">🏆</div>
+        <h3>豐富實戰經驗</h3>
+        <p>超過十年承攬政府工程，熟悉各類公共建設流程與技術規範。</p>
+      </div>
+      <div class="why-item">
+        <div class="why-ico">✅</div>
+        <h3>品質保證</h3>
+        <p>嚴格執行品管計畫，每項工程符合國家施工品質標準要求。</p>
+      </div>
+      <div class="why-item">
+        <div class="why-ico">⏱️</div>
+        <h3>準時交付</h3>
+        <p>精準的工程排程與管理，確保每個專案在期限內完工驗收。</p>
+      </div>
+      <div class="why-item">
+        <div class="why-ico">🤝</div>
+        <h3>誠信經營</h3>
+        <p>透明報價、誠實施工，建立與業主長期互信的合作關係。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="reveal">
+      <div class="eyebrow">Contact</div>
+      <h2 class="section-h w">洽談您的<br />工程需求</h2>
+      <div class="contact-items">
+        <div class="c-item">
+          <div class="c-item-line"></div>
+          <div class="c-item-body">
+            <label>公司地址</label>
+            <p>彰化縣伸港鄉建國二街 108 號</p>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-item-line"></div>
+          <div class="c-item-body">
+            <label>聯絡電話</label>
+            <p>04-7991122</p>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-item-line"></div>
+          <div class="c-item-body">
+            <label>傳真號碼</label>
+            <p>04-7981148</p>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-item-line"></div>
+          <div class="c-item-body">
+            <label>辦公時間</label>
+            <p>週一至週五　08:00 – 17:30</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>填寫洽詢表單</h3>
+      <div class="f-row">
+        <div class="f-group">
+          <label>姓名 *</label>
+          <input type="text" placeholder="請輸入姓名" />
+        </div>
+        <div class="f-group">
+          <label>聯絡電話 *</label>
+          <input type="tel" placeholder="請輸入電話" />
+        </div>
+      </div>
+      <div class="f-group">
+        <label>電子信箱</label>
+        <input type="email" placeholder="請輸入 Email" />
+      </div>
+      <div class="f-group">
+        <label>詢問類別</label>
+        <select>
+          <option>道路工程</option>
+          <option>水利工程</option>
+          <option>土木工程</option>
+          <option>公路維護</option>
+          <option>附屬設施</option>
+          <option>其他工程</option>
+        </select>
+      </div>
+      <div class="f-group">
+        <label>需求說明</label>
+        <textarea placeholder="請簡述您的工程需求或問題..."></textarea>
+      </div>
+      <button class="f-submit" onclick="handleSubmit(event)">送出洽詢</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-l">
+      <b>台群營造有限公司</b>　統編 54547745　｜　彰化縣伸港鄉建國二街 108 號
+    </div>
+    <div class="footer-r">© 2025 TAIQUN CONSTRUCTION CO., LTD.</div>
+  </div>
+</footer>
+
+<script>
+  // Navbar
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('solid', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 100);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Form
+  function handleSubmit(e) {
+    const btn = e.target;
+    btn.textContent = '✓  已收到，我們將盡快與您聯繫';
+    btn.style.background = '#2d6a4f';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = '送出洽詢';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 5000);
+  }
+</script>
+</body>
+</html>
